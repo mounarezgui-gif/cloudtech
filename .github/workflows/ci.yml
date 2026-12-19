@@ -124,7 +124,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Créer le .env de test (secrets générés pour l'exécution)
-        run: python3 scripts/init_env.py
+        run: python3 scripts/init_env.py --force
 
       - name: Construire les images
         run: docker compose build
