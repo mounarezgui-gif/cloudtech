@@ -12,3 +12,4 @@ httpx==0.28.1
 PyJWT==2.10.1
 prometheus-client==0.21.1
 psutil==6.0.0
+PyJWT==2.14.0

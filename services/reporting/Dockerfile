@@ -1,7 +1,7 @@
 # CloudTech 360 — reporting service
 # Contexte de build : ./services (pour inclure la bibliothèque partagée « common »)
 FROM python:3.12.8-slim-bookworm
-
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/opt/common \
