@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     smtp_starttls: bool = True
     public_app_url: str = "http://localhost:3000"
     internal_api_key: str = "change-me-internal"
+    prometheus_url: str = ""
 
     # Communication interservices
     http_timeout_seconds: float = 3.0

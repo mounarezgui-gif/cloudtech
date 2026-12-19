@@ -98,13 +98,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - run: pip install semgrep==1.100.0
+      - run: pip install "setuptools<81" semgrep==1.100.0
       - name: Semgrep (échec si une règle ERROR est violée)
         run: |
           semgrep scan --config p/python --config p/docker --config p/secrets \
             --error --sarif --output semgrep.sarif services frontend/src
       - name: Publier les résultats dans l'onglet Sécurité
-        if: always()
+        if: ${{ always() && hashFiles('semgrep.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: semgrep.sarif
