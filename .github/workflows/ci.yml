@@ -17,6 +17,10 @@ concurrency:
 env:
   PYTHON_VERSION: "3.12"
   NODE_VERSION: "22"
+  # Valeurs factices pour que docker compose puisse interpoler le fichier, même sans .env
+  POSTGRES_PASSWORD: ci-placeholder
+  JWT_SECRET: ci-placeholder
+  INTERNAL_API_KEY: ci-placeholder
 
 jobs:
   # ------------------------------------------------------------ Qualité : tests unitaires
